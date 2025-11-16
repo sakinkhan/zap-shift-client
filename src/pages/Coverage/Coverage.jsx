@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { FaSearch } from "react-icons/fa";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -7,7 +7,22 @@ import { useLoaderData } from "react-router";
 const Coverage = () => {
   const position = [23.8103, 90.4125];
   const serviceCenters = useLoaderData();
-  console.log(serviceCenters);
+  const mapRef = useRef(null);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const location = e.target.location.value;
+
+    const district = serviceCenters.find((c) =>
+      c.district.toLowerCase().includes(location.toLowerCase())
+    );
+    if (district) {
+      const coord = [district.latitude, district.longitude];
+      console.log(coord, district);
+      //   Go to the location
+      mapRef.current.flyTo(coord, 14);
+    }
+  };
 
   return (
     <div className="bg-white rounded-3xl py-20 px-15">
@@ -16,29 +31,30 @@ const Coverage = () => {
         We are available in 64 districts
       </h2>
       {/* Searchbar */}
-      <div className="join relative pb-10">
-        <label className="input rounded-full w-100">
-          <svg
-            className="h-[1em] opacity-50"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
+      <div className="pb-10">
+        <form
+          onSubmit={handleSearch}
+          className="flex items-center w-full max-w-xl bg-gray-100 rounded-full overflow-hidden shadow-md"
+        >
+          {/* Icon */}
+          <div className="px-4 text-gray-500">
+            <FaSearch />
+          </div>
+          {/* Input */}
+          <input
+            name="location"
+            type="search"
+            placeholder="Search here"
+            className="flex-1 bg-transparent outline-none text-gray-700 placeholder-gray-400"
+          />
+          {/* Button */}
+          <button
+            type="submit"
+            className="bg-primary text-black font-semibold px-6 py-2 rounded-full hover:bg-lime-500 transition"
           >
-            <g
-              strokeLinejoin="round"
-              strokeLinecap="round"
-              strokeWidth="2.5"
-              fill="none"
-              stroke="currentColor"
-            >
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </g>
-          </svg>
-          <input type="search" required placeholder="Search here" />
-        </label>
-        <button className="btn btn-primary text-[#1F1F1F] join-item rounded-full absolute z-10 left-90">
-          Search
-        </button>
+            Search
+          </button>
+        </form>
       </div>
       {/* Map section */}
       <h3 className="text-3xl font-extrabold text-secondary py-10 border-t-2 border-black/10">
@@ -50,6 +66,7 @@ const Coverage = () => {
           zoom={10}
           scrollWheelZoom={false}
           className="h-100"
+          ref={mapRef}
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
