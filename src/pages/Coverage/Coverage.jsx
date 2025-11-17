@@ -18,14 +18,13 @@ const Coverage = () => {
     );
     if (district) {
       const coord = [district.latitude, district.longitude];
-      console.log(coord, district);
       //   Go to the location
       mapRef.current.flyTo(coord, 14);
     }
   };
 
   return (
-    <div className="bg-white rounded-3xl py-20 px-15">
+    <div className="bg-white rounded-3xl py-20 px-15 my-10">
       {/* Title */}
       <h2 className="text-4xl font-extrabold text-secondary pb-5">
         We are available in 64 districts
@@ -34,7 +33,7 @@ const Coverage = () => {
       <div className="pb-10">
         <form
           onSubmit={handleSearch}
-          className="flex items-center w-full max-w-xl bg-gray-100 rounded-full overflow-hidden shadow-md"
+          className="flex items-center w-auto bg-gray-100 rounded-full overflow-hidden shadow-md"
         >
           {/* Icon */}
           <div className="px-4 text-gray-500">
@@ -56,11 +55,12 @@ const Coverage = () => {
           </button>
         </form>
       </div>
+
       {/* Map section */}
       <h3 className="text-3xl font-extrabold text-secondary py-10 border-t-2 border-black/10">
         We deliver almost all over Bangladesh
       </h3>
-      <div className="border w-full h-100">
+      <div className="border w-auto max-w-7xl h-100">
         <MapContainer
           center={position}
           zoom={10}

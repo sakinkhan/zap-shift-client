@@ -54,7 +54,9 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <Logo />
+        <Link to={"/"}>
+          <Logo />
+        </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 text-[16px]">{links}</ul>

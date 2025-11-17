@@ -9,7 +9,7 @@ const Reviews = ({ reviewsPromise }) => {
   console.log(reviews);
   return (
     <div className="my-20 px-20">
-      <div className="mb-20">
+      <div className="">
         <h1 className="text-secondary text-center font-extrabold text-4xl py-3 mt-8">
           What our customers are sayings
         </h1>

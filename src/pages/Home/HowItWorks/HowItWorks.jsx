@@ -35,7 +35,10 @@ const HowItWorks = () => {
       </p>
       <div className="cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {cardData.map((data, index) => (
-          <div key={index} className="bg-white rounded-2xl p-8 space-y-2">
+          <div
+            key={index}
+            className="bg-white rounded-2xl p-8 space-y-2 hover:scale-105 duration-300"
+          >
             <img src={data.img} alt="booking icon" />
             <p className="text-secondary font-bold text-xl pt-2">
               {data.title}
