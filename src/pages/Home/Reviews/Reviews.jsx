@@ -5,8 +5,6 @@ import ReviewCard from "./ReviewCard";
 
 const Reviews = ({ reviewsPromise }) => {
   const reviews = use(reviewsPromise);
-
-  console.log(reviews);
   return (
     <div className="my-20 px-20">
       <div className="">

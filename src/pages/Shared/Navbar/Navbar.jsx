@@ -2,8 +2,18 @@ import React from "react";
 import Logo from "../../../components/Logo/Logo";
 import { Link, NavLink } from "react-router";
 import { GoArrowUpRight } from "react-icons/go";
+import useAuth from "../../../hooks/useAuth";
 
 const Navbar = () => {
+  const { user, logOut } = useAuth();
+  const handleLogOut = () => {
+    logOut()
+      .then()
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
   const links = (
     <>
       <li>
@@ -16,14 +26,18 @@ const Navbar = () => {
         <NavLink>About Us</NavLink>
       </li>
       <li>
-        <NavLink>Pricing</NavLink>
+        <NavLink to={"/rider"}>Be a Rider</NavLink>
       </li>
       <li>
-        <NavLink>Blog</NavLink>
+        <NavLink to={"/sendParcel"}>Send Parcel</NavLink>
       </li>
-      <li>
-        <NavLink>Contact</NavLink>
-      </li>
+      {user && (
+        <>
+          <li>
+            <NavLink to={"/dashboard/myParcels"}>My Parcels</NavLink>
+          </li>
+        </>
+      )}
     </>
   );
   return (
@@ -62,11 +76,27 @@ const Navbar = () => {
         <ul className="menu menu-horizontal px-1 text-[16px]">{links}</ul>
       </div>
       <div className="navbar-end space-x-3">
-        <Link className="btn btn-outline border-[#606060] rounded-full font-bold text-[#606060] text-lg">
-          Sign In
-        </Link>
+        {user ? (
+          <Link
+            onClick={handleLogOut}
+            className="btn btn-outline border-[#606060] rounded-full font-bold text-[#606060] text-lg"
+          >
+            Log Out
+          </Link>
+        ) : (
+          <Link
+            to={"/auth/login"}
+            className="btn btn-outline border-[#606060] rounded-full font-bold text-[#606060] text-lg"
+          >
+            Sign In
+          </Link>
+        )}
+
         <div className="flex">
-          <Link className="btn btn-primary border-[#606060] rounded-full font-bold text-[#1F1F1F] text-lg border-0 hidden md:inline-flex">
+          <Link
+            to={"/rider"}
+            className="btn btn-primary border-[#606060] rounded-full font-bold text-[#1F1F1F] text-lg border-0 hidden md:inline-flex"
+          >
             Be a rider
           </Link>
           <Link className="btn bg-[#1F1F1F] border-[#606060] rounded-full font-semibold text-primary w-10 h-10 p-2">
